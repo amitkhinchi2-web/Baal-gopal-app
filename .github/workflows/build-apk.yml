@@ -1,5 +1,4 @@
-
-name: Build Bal Gopal APK
+name: Build School Help APK
 
 on:
   workflow_dispatch:
@@ -33,16 +32,15 @@ jobs:
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
-      - name: Extract Android project
-        run: unzip -q Bal_Gopal_Android_Project.zip
+      - name: Extract School Help project
+        run: unzip -q School_Help_Android_Project.zip
 
       - name: Build APK
-        working-directory: Bal_Gopal_Android_Project
+        working-directory: SchoolHelp_Android_Project
         run: gradle assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Bal-Gopal-APK
-          path: Bal_Gopal_Android_Project/app/build/outputs/apk/debug/app-debug.apk
-          
+          name: School-Help-APK
+          path: SchoolHelp_Android_Project/app/build/outputs/apk/debug/app-debug.apk
